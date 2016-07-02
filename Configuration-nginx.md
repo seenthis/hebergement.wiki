@@ -50,29 +50,23 @@ server {
 
   root /var/www/seenthis.net/public_html;
 
-  # prevent access to ./directories and files
-  location ~ (?:^|/)\. {
+  location ~ ^/(tmp|config)/{
     deny all;
   }
 
-  location ^~ /.well_known/ {
-   allow all;
-  }
-
-  location ~ ^/(tmp|config)/{
-   deny all;
-  }
-
   location ~ ^/robots\.txt$ {
-    rewrite ^/robots\.txt$    /spip.php?page=robots.txt     last;
+    access_log off;
+    try_files    $uri /spip.php?page=robots.txt;
   }
 
   location ~ ^/sitemap\.xml$ {
-    rewrite ^/sitemap\.xml$    /spip.php?page=sitemap.xml     last;
+    access_log off;
+    try_files    $uri /spip.php?page=sitemap.xml;
   }
 
   location ~ ^/favicon\.ico$ {
-    rewrite ^/favicon\.ico$    /spip.php?page=favicon.ico     last;
+    access_log off;
+    try_files    $uri /spip.php?page=favicon.ico;
   }
 
   location ~ ^/message/([0-9]+)$ {
