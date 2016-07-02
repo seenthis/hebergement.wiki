@@ -1,4 +1,6 @@
-Je commence à noter ce qui a été fait sur la machine ici en vrac (on ragera plus tard) :
+# Recettes & suivi des modifications
+
+## Modifications côté SPIP
 
 * le favicon est un symlink à la racine vers l'orginal dans plugins/seenthis_squelettes
 * l'écran de sécurité est dans securite/ à la racine et symlinké dans config/ecran_securite
