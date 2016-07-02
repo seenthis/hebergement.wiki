@@ -1,5 +1,22 @@
 Fichiers de conf de nginx
 
+`/etc/nginx/conf.d/default.conf`
+```
+# Tout ce qui n'est pas dans les autre conf est redirige
+server {
+   listen 80;
+   server_name _;
+   return 301 https://seenthis.net$request_uri;
+}
+
+# catch-all https (ex. https://static1.seenthis.net)
+server {
+   listen 8080;
+   server_name _;
+   return       301 http://seenthis.net$request_uri;
+}
+```
+
 `/etc/nginx/conf.d/seen.li.conf`
 ```
 server {
