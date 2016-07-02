@@ -77,7 +77,7 @@ server {
     rewrite ^/sites/([0-9]+)$       /spip.php?page=site&id_syndic=$1 last;
   }
 
-  location ~ ^/people/([0-9]+)$ {
+  location ~ ^/people/?$ {
     rewrite ^/people/?$    /spip.php?page=people                     last;
   }
 
