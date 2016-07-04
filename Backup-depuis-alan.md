@@ -11,7 +11,7 @@ tables="spip_me_block spip_mots_articles spip_articles spip_me_follow_mot spip_m
 
 for i in $tables; do
     echo $i
-    ssh toto@server "mysqldump --opt --lock-table=false --quick -uUSER BASE "$i | gzip - > "/var/shim/BASE/backup/$i.sql.gz"
+    ssh toto@server "mysqldump --opt --quick -uUSER BASE "$i | gzip - > "/var/shim/BASE/backup/$i.sql.gz"
     sleep 10
 done
 ```
