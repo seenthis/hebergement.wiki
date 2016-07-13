@@ -93,7 +93,7 @@ server {
     rewrite ^/(tag/.*)$        /spip.php                             last;
   }
 
-  location ~ ^/tags/ {
+  location ~ ^/tags/?$ {
     rewrite ^/tags/?$      /spip.php?page=tags                       last;
     rewrite ^/(tags/.*)\$$     /$1?page=mot_fin                      last;
     rewrite ^/(tags/.*)\*$     /$1?page=mot_flou                     last;
