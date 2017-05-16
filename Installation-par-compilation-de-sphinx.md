@@ -1,8 +1,8 @@
 Compiler sphinx:
 
-`cd ~/sphinx/`
+`cd ~/sphinx/
 
-`git clone https://github.com/sphinxsearch/sphinx/ sphinx-src && cd sphinx-src`
+git clone https://github.com/sphinxsearch/sphinx/ sphinx-src && cd sphinx-src`
 
 `apt-get install libmysqld-dev`
 
