@@ -4,9 +4,11 @@ Compiler sphinx:
 
 `git clone https://github.com/sphinxsearch/sphinx/ sphinx-src && cd sphinx-src`
 
-`apt-get install libmysqld-dev`
+`apt-get install libstemmer-dev build-essential`
 
-`./configure --with-libstemmer && make && make install`
+`./configure --with-libstemmer`
+
+`make && make install`
 
 Puis copie de /etc/init.d/sphinx et /var/local/sphinx/
 
