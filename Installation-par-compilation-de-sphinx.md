@@ -6,7 +6,7 @@
 
 `apt-get install libmysqld-dev libstemmer-dev build-essential`
 
-`./configure --with-libstemmer --with-mysql`
+`./configure --with-libstemmer --with-mysql --with-static-mysql`
 
 `make && make install`
 
