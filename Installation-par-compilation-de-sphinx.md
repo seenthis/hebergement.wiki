@@ -4,9 +4,9 @@
 
 `git clone https://github.com/sphinxsearch/sphinx/ sphinx-src && cd sphinx-src`
 
-`apt-get install libstemmer-dev build-essential`
+`apt-get install libmysqld-dev libstemmer-dev build-essential`
 
-`./configure --with-libstemmer`
+`./configure --with-libstemmer --with-mysql`
 
 `make && make install`
 
