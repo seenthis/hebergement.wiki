@@ -1,4 +1,4 @@
-Compiler sphinx:
+**Compiler sphinx:**
 
 `cd ~/sphinx/`
 
@@ -10,17 +10,23 @@ Compiler sphinx:
 
 `make && make install`
 
-Puis copie de /etc/init.d/sphinx et /var/local/sphinx/
+Puis copie depuis l'ancien hébergement : 
+* du script /etc/init.d/sphinx 
+* et du répertoire /var/local/sphinx/ et de son contenu
 
 Démarrer sphinx - à corriger pour systemctl :
 
 `/etc/init.d/sphinx start`
 
-Tester : 
+**Tester : **
 
 `echo "select uri from seenthis where match('sphinx');" | mysql -h127.0.0.1 -P9306`
 
-Réindexer sphinx
+Remarque BigGrizzly : si l'index est vide, ça ne ramène rien.
+
+**Réindexer sphinx :**
 (sphinx patché ou supérieur à 2015 cf. http://sphinxsearch.com/bugs/view.php?id=2375)
 
 `php ./plugins/seenthis_sphinx/cli_indexer.php tout`
+
+Remarque BigGrizzly : Il y a des avertissements, mais à priori, ça ne dérange pas l'indexation.
