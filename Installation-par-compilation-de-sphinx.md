@@ -14,7 +14,13 @@ Puis copie depuis l'ancien hébergement :
 * du script /etc/init.d/sphinx 
 * et du répertoire /var/local/sphinx/ et de son contenu
 
-Démarrer sphinx - à corriger pour systemctl :
+Quelques lignes de finitions indispensables : 
+`adduser --system --no-create-home --shell /usr/sbin/nologin --group --disabled-login sphinx`
+`chown sphinx.sphinx /var/local/sphinx -R`
+`update-rc.d sphinx defaults`
+`update-rc.d sphinx enable`
+
+Démarrer sphinx :
 
 `/etc/init.d/sphinx start`
 
