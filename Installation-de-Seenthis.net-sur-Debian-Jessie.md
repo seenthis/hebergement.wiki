@@ -56,3 +56,49 @@ php_admin_flag[log_errors] = on
 " > /var/www/seenthis.net/conf/php/seenthis.conf
 ln -s /var/www/seenthis.net/conf/php/seenthis.conf /etc/php5/fpm/pool.d/seenthis.conf
 ```
+
+Configuration du virtualhost nginx :
+```
+echo "
+server {
+  listen 80;
+  server_name seenthis.net;
+  return 301 https://seenthis.net$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  server_name seenthis.net;
+
+  ssl_certificate /etc/letsencrypt/live/seenthis.net/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/seenthis.net/privkey.pem;
+
+  access_log /var/www/seenthis.net/log/nginx.access.log combined buffer=512k flush=60m;
+  error_log /var/www/seenthis.net/log/nginx.error.log crit;
+
+  root /var/www/seenthis.net/public_html;
+
+  include /var/www/seenthis.net/conf/nginx/security.conf;
+  include /var/www/seenthis.net/conf/nginx/rewrites.conf;
+  include /var/www/seenthis.net/conf/nginx/staticfiles.conf;
+  include /var/www/seenthis.net/conf/nginx/php.conf;
+  include /var/www/seenthis.net/conf/nginx/drop.conf;
+}
+" > /var/www/seenthis.net/conf/nginx/server.conf
+ln -s /var/www/seenthis.net/conf/nginx/server.conf /etc/nginx/sites-available/seenthis
+ln -s /etc/nginx/sites-available/seenthis /etc/nginx/sites-enabled/seenthis
+```
+
+Les fichiers en "include" mériteraient une page rien que pour eux... 
+
+Création de l'utilisateur SeenThis pour la base de données :
+```
+echo "CREATE USER 'seenthis'@'localhost' IDENTIFIED BY 'XXXXXXS';
+GRANT USAGE ON *.* TO 'seenthis'@'localhost' IDENTIFIED BY 'XXXXXX' WITH MAX_QUERIES_PER_HOUR 0 MAX_CONNECTIONS_PER_HOUR 0 MAX_UPDATES_PER_HOUR 0 MAX_USER_CONNECTIONS 0;
+CREATE DATABASE IF NOT EXISTS seenthis;
+GRANT ALL PRIVILEGES ON seenthis.* TO 'seenthis'@'localhost';
+" > createuser.sql
+mysql -u root -pXXXXXXR < createuser.sql
+rm createuser.sql
+```
+Remplacer les mots de passe avec les bons... il doit y avoir moyen de ne pas en passer par un fichier temporaire.
