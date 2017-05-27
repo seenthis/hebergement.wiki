@@ -14,14 +14,14 @@ Utilisateur système "seenthis" :
 
 Répertoires pour l'instance de production : 
 `     mkdir /var/www/seenthis.net`
-     `mkdir /var/www/seenthis.net/conf`
-     `mkdir /var/www/seenthis.net/conf/logrotate`
-     `mkdir /var/www/seenthis.net/conf/mysql`
-     `mkdir /var/www/seenthis.net/conf/nginx`
-     `mkdir /var/www/seenthis.net/conf/php`
-     `mkdir /var/www/seenthis.net/conf/spip`
-     `mkdir /var/www/seenthis.net/log`
-     `mkdir /var/www/seenthis.net/public_html`
+`     mkdir /var/www/seenthis.net/conf`
+`     mkdir /var/www/seenthis.net/conf/logrotate`
+`     mkdir /var/www/seenthis.net/conf/mysql`
+`     mkdir /var/www/seenthis.net/conf/nginx`
+`     mkdir /var/www/seenthis.net/conf/php`
+`     mkdir /var/www/seenthis.net/conf/spip`
+`     mkdir /var/www/seenthis.net/log`
+`     mkdir /var/www/seenthis.net/public_html`
 
 Pool PHP-FPM pour SeenThis : 
 
