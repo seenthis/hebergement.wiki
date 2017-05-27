@@ -1,22 +1,22 @@
 ## Bouts de recette pour l'installation de mai 2017 sur Debian Jessie
 
-Outils utiles : 
+### Outils utiles 
 
 `apt-get install vim ntp bind9 fail2ban rsync`
 
-Base : 
+### Base
 
 `apt-get install nginx mariadb-server mariadb-client memcached`
 
-PHP : 
+### PHP 
 
 `apt-get install imagemagick php5-fpm php5-cli php5-curl php5-gd php5-imagick php5-json php5-mcrypt php5-memcache php5-mysql php5-readline php5-sqlite php5-xcache`
 
-Utilisateur système "seenthis" : 
+### Utilisateur système "seenthis" 
 
 `adduser --system --no-create-home --shell /usr/sbin/nologin --group --disabled-login seenthis`
 
-Répertoires pour l'instance de production : 
+### Répertoires pour l'instance de production
 ```
 mkdir /var/www/seenthis.net
 mkdir /var/www/seenthis.net/conf
@@ -29,7 +29,7 @@ mkdir /var/www/seenthis.net/log
 mkdir /var/www/seenthis.net/public_html
 ```
 
-Pool PHP-FPM pour SeenThis : 
+### Pool PHP-FPM pour SeenThis
 
 ```
 echo "
@@ -57,7 +57,7 @@ php_admin_flag[log_errors] = on
 ln -s /var/www/seenthis.net/conf/php/seenthis.conf /etc/php5/fpm/pool.d/seenthis.conf
 ```
 
-Configuration du virtualhost nginx :
+### Configuration du virtualhost nginx
 ```
 echo "
 server {
@@ -91,7 +91,7 @@ ln -s /etc/nginx/sites-available/seenthis /etc/nginx/sites-enabled/seenthis
 
 Les fichiers en "include" mériteraient une page rien que pour eux... 
 
-Création de l'utilisateur SeenThis pour la base de données :
+### Création de l'utilisateur SeenThis pour la base de données MariaDB
 ```
 echo "CREATE USER 'seenthis'@'localhost' IDENTIFIED BY 'XXXXXXS';
 GRANT USAGE ON *.* TO 'seenthis'@'localhost' IDENTIFIED BY 'XXXXXX' WITH MAX_QUERIES_PER_HOUR 0 MAX_CONNECTIONS_PER_HOUR 0 MAX_UPDATES_PER_HOUR 0 MAX_USER_CONNECTIONS 0;
@@ -102,3 +102,30 @@ mysql -u root -pXXXXXXR < createuser.sql
 rm createuser.sql
 ```
 Remplacer les mots de passe avec les bons... il doit y avoir moyen de ne pas en passer par un fichier temporaire.
+
+## Configuration MariaDB spéciale SeenThis
+```
+echo "
+#Parametres pour seenthis
+[mysqld]
+table_open_cache = 500
+tmp_table_size = 1G
+max_heap_table_size = 1G
+key_buffer_size = 1024M
+thread_pool_size = 24
+sort_buffer_size = 384K
+read_rnd_buffer_size = 384K
+
+query_cache_size = 1G
+query_cache_limit = 64M
+
+innodb_file_per_table = 1
+
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/mysql-slow.log
+long_query_time = 4
+
+skip-name-resolve = 1
+" > /var/www/seenthis.net/conf/mysql/seenthis.cnf
+ln -s /var/www/seenthis.net/conf/mysql/seenthis.cnf /etc/mysql/conf.d/seenthis.cnf
+```
