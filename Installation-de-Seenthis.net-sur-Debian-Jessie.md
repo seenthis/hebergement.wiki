@@ -129,3 +129,11 @@ skip-name-resolve = 1
 " > /var/www/seenthis.net/conf/mysql/seenthis.cnf
 ln -s /var/www/seenthis.net/conf/mysql/seenthis.cnf /etc/mysql/conf.d/seenthis.cnf
 ```
+
+### TranslateShell
+```
+git clone https://github.com/soimort/translate-shell
+cd translate-shell/
+make
+[sudo] make install
+```
