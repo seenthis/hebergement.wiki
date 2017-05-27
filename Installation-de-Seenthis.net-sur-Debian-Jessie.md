@@ -103,7 +103,7 @@ rm createuser.sql
 ```
 Remplacer les mots de passe avec les bons... il doit y avoir moyen de ne pas en passer par un fichier temporaire.
 
-## Configuration MariaDB spéciale SeenThis
+### Configuration MariaDB spéciale SeenThis
 ```
 echo "
 #Parametres pour seenthis
@@ -131,9 +131,35 @@ ln -s /var/www/seenthis.net/conf/mysql/seenthis.cnf /etc/mysql/conf.d/seenthis.c
 ```
 
 ### TranslateShell
+Le paquet Debian est très en retard et semble ne plus fonctionner désormais. Installation par récupération à la source.
 ```
 git clone https://github.com/soimort/translate-shell
 cd translate-shell/
 make
 [sudo] make install
+```
+### Gestion des liens courts
+```
+echo "
+server {
+   listen 80;
+   server_name seen.li;
+   return 301 https://seen.li$request_uri;
+}
+
+server {
+   listen 443;
+   server_name seen.li;
+
+   ssl_certificate /etc/letsencrypt/live/seen.li/fullchain.pem;
+   ssl_certificate_key /etc/letsencrypt/live/seen.li/privkey.pem;
+
+   location / {
+   rewrite ^/(.+)$   https://seenthis.net/index.php?action=seenli&me=$1  permanent;
+   rewrite ^ https://seenthis.net/ permanent;
+  }
+}
+" > /var/www/seenthis.net/conf/nginx/seen.li.conf 
+ln -s /var/www/seenthis.net/conf/nginx/seen.li.conf /etc/nginx/sites-available/seen.li.conf
+ln -s ../sites-available/seen.li.conf /etc/nginx/sites-enabled/seen.li.conf
 ```
