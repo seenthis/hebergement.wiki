@@ -69,34 +69,12 @@ server {
     try_files    $uri /spip.php?page=favicon.ico;
   }
 
-  location ~ ^/message/([0-9]+)$ {
-    rewrite ^/message/([0-9]+)$     /spip.php?page=message&id_me=$1  last;
-  }
-
-  location ~ ^/sites/([0-9]+)$ {
-    rewrite ^/sites/([0-9]+)$       /spip.php?page=site&id_syndic=$1 last;
-  }
-
-  location ~ ^/people/?$ {
-    rewrite ^/people/?$    /spip.php?page=people                     last;
-  }
-
   location ~ ^/recherche/?$ {
     rewrite ^/recherche/?$     /spip.php?page=sphinx                 last;
   }
 
   location ~ ^/li/ {
     rewrite ^/li/(.*)$            /index.php?action=seenli&me=$1     last;
-  }
-
-  location ~ ^/tag/ {
-    rewrite ^/(tag/.*)$        /spip.php                             last;
-  }
-
-  location ~ ^/tags/?$ {
-    rewrite ^/tags/?$      /spip.php?page=tags                       last;
-    rewrite ^/(tags/.*)\$$     /$1?page=mot_fin                      last;
-    rewrite ^/(tags/.*)\*$     /$1?page=mot_flou                     last;
   }
 
   location ~ ^/api/ {
