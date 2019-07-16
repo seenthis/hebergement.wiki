@@ -85,7 +85,7 @@ server {
 
   location / {
     index index.php spip.php;
-    try_files    $uri $uri/ /spip.php?q=$uri&$args;
+    try_files    $uri $uri/ /spip.php?$args;
   }
 
   include /etc/nginx/conf/staticfiles.conf;
