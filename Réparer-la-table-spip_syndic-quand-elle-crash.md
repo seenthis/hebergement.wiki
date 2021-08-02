@@ -20,4 +20,4 @@ myisamchk
   --write_buffer_size=64M
 ```
 
-Ce qui donne la commande suivante `myisamchk -r -f -o --myisam_sort_buffer_size=256M --key_buffer_size=512M --read_buffer_size=64M --write_buffer_size=64M spip_syndic`.
+Ce qui donne la commande suivante `myisamchk -r -f -o --myisam_sort_buffer_size=512M --key_buffer_size=1024M --read_buffer_size=128M --write_buffer_size=128M spip_syndic`.
